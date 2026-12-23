@@ -148,6 +148,7 @@
     nextDayPickList: document.getElementById('nextDayPickList'),
     pickCashBadge: document.getElementById('pickCashBadge'),
     statTotalReturn: document.getElementById('statTotalReturn'),
+    statTotalReturnInline: document.getElementById('statTotalReturnInline'),
     statMdd: document.getElementById('statMdd'),
     statWinRate: document.getElementById('statWinRate'),
     equityChart: document.getElementById('equityChart'),
@@ -1158,6 +1159,16 @@
 
     el.statTotalReturn.textContent = formatSignedPct(bt.total_return_pct);
     el.statTotalReturn.className = `ml-1.5 font-bold font-mono-num ${getReturnTextColor(bt.total_return_pct)}`;
+    if (el.statTotalReturnInline) {
+      el.statTotalReturnInline.textContent = formatSignedPct(bt.total_return_pct);
+      const inlineTone =
+        bt.total_return_pct > 0
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : bt.total_return_pct < 0
+          ? 'bg-rose-50 text-rose-700 border-rose-200'
+          : 'bg-gray-100 text-gray-700 border-gray-200';
+      el.statTotalReturnInline.className = `px-2 py-0.5 rounded-full text-[11px] font-bold font-mono-num border whitespace-nowrap ${inlineTone}`;
+    }
     el.statMdd.textContent = formatSignedPct(bt.max_drawdown_pct);
     el.statMdd.className = `ml-1.5 font-bold font-mono-num ${bt.max_drawdown_pct < 0 ? 'text-rose-600' : 'text-gray-700'}`;
     el.statWinRate.textContent = `${Number(bt.win_rate_pct).toFixed(1)}%`;
@@ -1429,7 +1440,41 @@
     }
   }
 
+  function setSectionCollapsed(sectionEl, collapsed) {
+    if (!sectionEl) return;
+    sectionEl.classList.toggle('is-collapsed', collapsed);
+    const btn = sectionEl.querySelector('.collapse-toggle-btn');
+    if (btn) {
+      btn.setAttribute('aria-expanded', String(!collapsed));
+      btn.textContent = collapsed ? '펼치기 ▾' : '접기 ▴';
+    }
+    if (!collapsed && sectionEl.dataset.collapsible === 'equity') {
+      window.requestAnimationFrame(() => {
+        if (state.chart) {
+          state.chart.resize();
+          state.chart.update('none');
+        }
+      });
+    }
+  }
+
+  function initCollapsibles() {
+    const sections = document.querySelectorAll('[data-collapsible]');
+    const startCollapsed = window.innerWidth <= 1024;
+    sections.forEach((sec) => {
+      setSectionCollapsed(sec, startCollapsed);
+      const btn = sec.querySelector('.collapse-toggle-btn');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const isCollapsed = sec.classList.contains('is-collapsed');
+          setSectionCollapsed(sec, !isCollapsed);
+        });
+      }
+    });
+  }
+
   function bindEvents() {
+    initCollapsibles();
     el.playPauseBtn.addEventListener('click', () => {
       state.isPlaying = !state.isPlaying;
       renderPipelineState();

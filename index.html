@@ -156,36 +156,48 @@
     </div>
   </div>
 
-  <!-- 메인 레이아웃: 좌측 6-에이전트 사이드바 + 우측 3단 메인 영역 -->
-  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-[296px_minmax(0,1fr)] gap-5 items-start">
+  <!-- 메인 레이아웃: 좌측 6-에이전트 사이드바 + 우측 메인 영역 (모바일 <= 1024px에서는 핵심 후보 최상단 재배치) -->
+  <main id="dashboardMain" class="dashboard-main flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-[296px_minmax(0,1fr)] gap-5 items-start">
     <!-- 좌측 사이드바: 6개 컬러 에이전트 모듈 카드 -->
-    <aside class="flex flex-col gap-3">
-      <div class="flex items-center justify-between px-1">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-gray-500">
-          6-Agent Pipeline
-        </h2>
-        <span id="stepStatusBadge" class="text-[11px] font-semibold font-mono-num px-2 py-0.5 rounded-full bg-gray-900 text-white">
-          STEP 1 / 6
-        </span>
-      </div>
-
-      <div id="agentSidebar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
-        <!-- JS에서 6개 에이전트 카드 렌더링 -->
-      </div>
-
-      <div class="panel-card rounded-xl p-3.5 text-xs text-gray-600 leading-relaxed">
-        <div class="font-bold text-gray-800 mb-1 flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-gray-900"></span>
-          조건 안내 (초보자용 요약)
+    <aside class="dashboard-aside flex flex-col gap-3">
+      <div class="collapsible-section mobile-card-shell flex flex-col gap-3" data-collapsible="agents">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-2 min-w-0">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-gray-500 whitespace-nowrap">
+              6-Agent Pipeline
+            </h2>
+            <span id="stepStatusBadge" class="text-[11px] font-semibold font-mono-num px-2 py-0.5 rounded-full bg-gray-900 text-white whitespace-nowrap">
+              STEP 1 / 6
+            </span>
+          </div>
+          <button type="button" class="collapse-toggle-btn" aria-expanded="true">접기 ▴</button>
         </div>
-        <p class="text-[11px] text-gray-500">
-          카드를 클릭하면 해당 분석 단계로 이동합니다. 상단 <strong>재생/일시정지</strong> 버튼으로 장 마감 분석 흐름을 순서대로 확인할 수 있습니다.
-        </p>
+
+        <div class="collapsible-body">
+          <div id="agentSidebar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+            <!-- JS에서 6개 에이전트 카드 렌더링 -->
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card collapsible-section rounded-xl p-3.5 text-xs text-gray-600 leading-relaxed" data-collapsible="guide">
+        <div class="flex items-center justify-between gap-2">
+          <div class="font-bold text-gray-800 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-gray-900"></span>
+            조건 안내 (초보자용 요약)
+          </div>
+          <button type="button" class="collapse-toggle-btn" aria-expanded="true">접기 ▴</button>
+        </div>
+        <div class="collapsible-body mt-1.5">
+          <p class="text-[11px] text-gray-500">
+            카드를 클릭하면 해당 분석 단계로 이동합니다. 상단 <strong>재생/일시정지</strong> 버튼으로 장 마감 분석 흐름을 순서대로 확인할 수 있습니다.
+          </p>
+        </div>
       </div>
     </aside>
 
     <!-- 중앙 메인 영역 (시장 파도 카드 + 3단 구성) -->
-    <section class="flex flex-col gap-5 min-w-0">
+    <section class="dashboard-section flex flex-col gap-5 min-w-0">
       <!-- 0단: 오늘의 시장 파도 & 서퍼 (풀폭 카드) -->
       <div id="marketWaveCard" class="panel-card rounded-2xl p-4 sm:p-5 grid grid-cols-1 xl:grid-cols-[minmax(0,360px)_minmax(0,1fr)] gap-4 items-center">
         <!-- 좌측: 레트로 8비트 도트 서퍼 & 파도 HTML5 캔버스 -->
@@ -274,31 +286,32 @@
       </div>
 
       <!-- 1단: 파이프라인 캔버스 + 익일 관심 후보 요약 카드 -->
-      <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-5">
+      <div class="canvas-pick-row grid grid-cols-1 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-5">
         <!-- 좌측: 파이프라인 캔버스 -->
-        <div class="panel-card pipeline-canvas-bg rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[270px]">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div>
-              <h2 class="text-sm font-bold text-gray-900 flex items-center gap-1.5">
-                마감 분석 시퀀스 캔버스
-                <span class="tooltip-wrap tooltip-align-left">
-                  <button type="button" class="tooltip-trigger" aria-label="캔버스 설명">?</button>
-                  <span class="tooltip-bubble">
-                    장 마감 일봉 데이터를 수집한 뒤 추세·거래량·과열 위험을 거쳐 익일 관심 후보와 가상 검증 로그로 전달되는 과정을 시각화합니다.
-                  </span>
+        <div class="panel-card pipeline-canvas-bg collapsible-section rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[270px]" data-collapsible="canvas">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-bold text-gray-900 flex items-center gap-1.5">
+              마감 분석 시퀀스 캔버스
+              <span class="tooltip-wrap tooltip-align-left">
+                <button type="button" class="tooltip-trigger" aria-label="캔버스 설명">?</button>
+                <span class="tooltip-bubble">
+                  장 마감 일봉 데이터를 수집한 뒤 추세·거래량·과열 위험을 거쳐 익일 관심 후보와 가상 검증 로그로 전달되는 과정을 시각화합니다.
                 </span>
-              </h2>
-              <p id="pipelineSubTitle" class="text-xs text-gray-500 mt-0.5">
-                6개 에이전트가 마감 차트를 단계별로 점검합니다.
-              </p>
-            </div>
+              </span>
+            </h2>
             <div class="flex items-center gap-1.5">
-              <span id="replayStatePill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <span id="replayStatePill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                 리플레이 중
               </span>
+              <button type="button" class="collapse-toggle-btn" aria-expanded="true">접기 ▴</button>
             </div>
           </div>
+
+          <div class="collapsible-body flex-1 flex flex-col justify-between mt-1">
+            <p id="pipelineSubTitle" class="text-xs text-gray-500 mb-3">
+              6개 에이전트가 마감 차트를 단계별로 점검합니다.
+            </p>
 
           <!-- 2개 핵심 노드 + SVG 점선 패킷 흐름 -->
           <div id="pipelineFlow" class="pipeline-flow my-2 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-3">
@@ -408,10 +421,11 @@
               <!-- JS에서 6개 진행 dot 렌더링 -->
             </div>
           </div>
+          </div>
         </div>
 
         <!-- 우측: 다음날 장 시작 관심 후보 / 매도·주의 점검 탭 카드 -->
-        <div class="panel-card rounded-2xl p-4 sm:p-5 flex flex-col">
+        <div id="nextDayPickCard" class="panel-card rounded-2xl p-4 sm:p-5 flex flex-col">
           <div class="flex items-start justify-between gap-2 mb-2.5">
             <div class="min-w-0">
               <h2 class="text-sm font-bold text-gray-900 flex items-center gap-1.5">
@@ -480,9 +494,9 @@
       </div>
 
       <!-- 2단: 가상 검증 곡선 차트 (Chart.js) -->
-      <div class="panel-card rounded-2xl p-4 sm:p-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <div>
+      <div class="panel-card collapsible-section rounded-2xl p-4 sm:p-5" data-collapsible="equity">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
             <h2 class="text-sm font-bold text-gray-900 flex items-center gap-1.5">
               최근 30거래일 가상 검증 곡선 (Paper Test)
               <span class="tooltip-wrap tooltip-align-left">
@@ -492,58 +506,70 @@
                 </span>
               </span>
             </h2>
-            <p class="text-[11px] text-gray-500 mt-0.5">
-              기준선 10,000,000원 대비 누적 자산 변화 (마우스를 올리면 날짜별 상세 확인)
-            </p>
+            <span id="statTotalReturnInline" class="px-2 py-0.5 rounded-full text-[11px] font-bold font-mono-num bg-gray-100 text-gray-700 border border-gray-200 whitespace-nowrap">
+              -
+            </span>
           </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="px-2.5 py-1 rounded-lg bg-gray-50 border border-gray-200 text-[11px]">
-              <span class="text-gray-500">누적 수익률</span>
-              <span id="statTotalReturn" class="ml-1.5 font-bold font-mono-num text-gray-900">-</span>
-            </div>
-            <div class="px-2.5 py-1 rounded-lg bg-gray-50 border border-gray-200 text-[11px]">
-              <span class="text-gray-500">최대 낙폭(MDD)</span>
-              <span id="statMdd" class="ml-1.5 font-bold font-mono-num text-gray-900">-</span>
-            </div>
-            <div class="px-2.5 py-1 rounded-lg bg-gray-50 border border-gray-200 text-[11px]">
-              <span class="text-gray-500">가상 승률</span>
-              <span id="statWinRate" class="ml-1.5 font-bold font-mono-num text-gray-900">-</span>
-            </div>
-          </div>
+          <button type="button" class="collapse-toggle-btn" aria-expanded="true">접기 ▴</button>
         </div>
 
-        <div class="relative h-64 sm:h-72 w-full">
-          <canvas id="equityChart"></canvas>
+        <div class="collapsible-body mt-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <p class="text-[11px] text-gray-500">
+              기준선 10,000,000원 대비 누적 자산 변화 (마우스를 올리면 날짜별 상세 확인)
+            </p>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="px-2.5 py-1 rounded-lg bg-gray-50 border border-gray-200 text-[11px]">
+                <span class="text-gray-500">누적 수익률</span>
+                <span id="statTotalReturn" class="ml-1.5 font-bold font-mono-num text-gray-900">-</span>
+              </div>
+              <div class="px-2.5 py-1 rounded-lg bg-gray-50 border border-gray-200 text-[11px]">
+                <span class="text-gray-500">최대 낙폭(MDD)</span>
+                <span id="statMdd" class="ml-1.5 font-bold font-mono-num text-gray-900">-</span>
+              </div>
+              <div class="px-2.5 py-1 rounded-lg bg-gray-50 border border-gray-200 text-[11px]">
+                <span class="text-gray-500">가상 승률</span>
+                <span id="statWinRate" class="ml-1.5 font-bold font-mono-num text-gray-900">-</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative h-64 sm:h-72 w-full">
+            <canvas id="equityChart"></canvas>
+          </div>
         </div>
       </div>
 
       <!-- 3단: 하단 판단 로그 (Ledger) -->
-      <div class="panel-card rounded-2xl p-4 sm:p-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <div>
-            <h2 class="text-sm font-bold text-gray-900">전 종목 마감 판단 로그 (Ledger)</h2>
-            <p class="text-[11px] text-gray-500 mt-0.5">
-              분석된 모든 국내·미국·코인 종목의 지표와 조건 충족/차단 사유를 쉬운 한글로 제공합니다.
-            </p>
-          </div>
-          <div class="inline-flex flex-wrap items-center gap-1.5" role="group" aria-label="판단 로그 상태 필터">
-            <button type="button" data-ledger="ALL" class="ledger-pill is-selected px-3 py-1 rounded-full text-xs font-semibold border border-gray-200 text-gray-600 bg-white">
-              전체
-            </button>
-            <button type="button" data-ledger="CANDIDATE" class="ledger-pill px-3 py-1 rounded-full text-xs font-semibold border border-gray-200 text-gray-600 bg-white">
-              관심 후보
-            </button>
-            <button type="button" data-ledger="CAUTION" class="ledger-pill px-3 py-1 rounded-full text-xs font-semibold border border-gray-200 text-gray-600 bg-white">
-              주의 점검
-            </button>
-            <button type="button" data-ledger="FILTERED" class="ledger-pill px-3 py-1 rounded-full text-xs font-semibold border border-gray-200 text-gray-600 bg-white">
-              필터 차단
-            </button>
-          </div>
+      <div class="panel-card collapsible-section rounded-2xl p-4 sm:p-5" data-collapsible="ledger">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-gray-900">전 종목 마감 판단 로그 (Ledger)</h2>
+          <button type="button" class="collapse-toggle-btn" aria-expanded="true">접기 ▴</button>
         </div>
 
-        <div class="overflow-x-auto thin-scroll w-full">
+        <div class="collapsible-body mt-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <p class="text-[11px] text-gray-500">
+              분석된 모든 국내·미국·코인 종목의 지표와 조건 충족/차단 사유를 쉬운 한글로 제공합니다.
+            </p>
+            <div class="inline-flex flex-wrap items-center gap-1.5" role="group" aria-label="판단 로그 상태 필터">
+              <button type="button" data-ledger="ALL" class="ledger-pill is-selected px-3 py-1 rounded-full text-xs font-semibold border border-gray-200 text-gray-600 bg-white">
+                전체
+              </button>
+              <button type="button" data-ledger="CANDIDATE" class="ledger-pill px-3 py-1 rounded-full text-xs font-semibold border border-gray-200 text-gray-600 bg-white">
+                관심 후보
+              </button>
+              <button type="button" data-ledger="CAUTION" class="ledger-pill px-3 py-1 rounded-full text-xs font-semibold border border-gray-200 text-gray-600 bg-white">
+                주의 점검
+              </button>
+              <button type="button" data-ledger="FILTERED" class="ledger-pill px-3 py-1 rounded-full text-xs font-semibold border border-gray-200 text-gray-600 bg-white">
+                필터 차단
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto thin-scroll w-full">
           <table class="w-full min-w-[820px] text-left border-collapse">
             <thead>
               <tr class="border-b border-gray-200 text-[11px] font-semibold text-gray-500 bg-gray-50/70">
@@ -591,6 +617,7 @@
               <!-- JS에서 행 렌더링 -->
             </tbody>
           </table>
+          </div>
         </div>
       </div>
     </section>
