@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Close-Bell Agent Pipeline · 국장·미장·코인 마감 분석 대시보드</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Cpath d='M7 22l6-7 5 4 7-9' stroke='%2310B981' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='25' cy='10' r='2.5' fill='%2310B981'/%3E%3C/svg%3E"
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              ink: '#111827',
+              canvas: '#F8F9FA',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <!-- Local Styles -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="min-h-screen flex flex-col text-gray-900">
+  <!-- 상단 헤더 바 -->
+  <header class="glass-header lg:sticky lg:top-0 z-40 border-b border-gray-200/80">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <!-- 좌측: 재생 버튼, 타이틀, 시장 필터 토글 -->
+      <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+        <button
+          id="playPauseBtn"
+          type="button"
+          aria-label="파이프라인 시퀀스 재생 또는 일시정지"
+          title="장 마감 분석 시퀀스 재생 / 일시정지"
+          class="w-10 h-10 rounded-full bg-gray-900 text-white flex items-center justify-center shrink-0 hover:bg-gray-800 active:scale-95 transition"
+        >
+          <svg id="playIcon" class="w-4 h-4 translate-x-[1px] hidden" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <svg id="pauseIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+          </svg>
+        </button>
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-gray-900 truncate">
+              Close-Bell Agent Pipeline
+            </h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Paper Test
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-gray-500 truncate">
+            국장·미장·코인 마감 일봉 분석 & 익일 관심 후보 시뮬레이션
+          </p>
+        </div>
+
+        <!-- 시장 필터 토글 -->
+        <div
+          class="inline-flex items-center p-1 rounded-xl bg-white border border-gray-200 shadow-sm ml-auto lg:ml-2"
+          role="group"
+          aria-label="시장 필터 선택"
+        >
+          <button type="button" data-market="ALL" class="market-btn is-selected px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900 whitespace-nowrap">
+            ALL
+          </button>
+          <button type="button" data-market="KR" class="market-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900 whitespace-nowrap">
+            KR 국내
+          </button>
+          <button type="button" data-market="US" class="market-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900 whitespace-nowrap">
+            US 미국
+          </button>
+          <button type="button" data-market="CRYPTO" class="market-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900 whitespace-nowrap">
+            CRYPTO 코인
+          </button>
+        </div>
+      </div>
+
+      <!-- 우측: 기준 일자, 가상 검증 자산, 카운터 -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <div class="px-3 py-1.5 rounded-xl bg-white border border-gray-200 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <div class="leading-tight">
+            <div class="text-[10px] font-medium text-gray-500">최근 마감 기준</div>
+            <div id="asOfDate" class="text-xs font-bold font-mono-num text-gray-900">-</div>
+          </div>
+        </div>
+
+        <div class="px-3 py-1.5 rounded-xl bg-white border border-gray-200 leading-tight min-w-[168px]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-medium text-gray-500">Start 10,000,000원</span>
+            <span id="headerReturnPct" class="text-[11px] font-bold font-mono-num text-gray-700">0.00%</span>
+          </div>
+          <div id="headerEquity" class="text-xs sm:text-sm font-bold font-mono-num text-gray-900">
+            10,000,000원
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <div class="px-2.5 py-1.5 rounded-xl bg-white border border-gray-200 text-center min-w-[54px]">
+            <div class="text-[10px] text-gray-500 font-medium">분석 종목</div>
+            <div id="countTotal" class="text-xs sm:text-sm font-bold font-mono-num text-gray-900">0</div>
+          </div>
+          <div class="px-2.5 py-1.5 rounded-xl bg-emerald-50/80 border border-emerald-200 text-center min-w-[54px]">
+            <div class="text-[10px] text-emerald-700 font-medium">관심 후보</div>
+            <div id="countCandidate" class="text-xs sm:text-sm font-bold font-mono-num text-emerald-700">0</div>
+          </div>
+          <div class="px-2.5 py-1.5 rounded-xl bg-orange-50/80 border border-orange-200 text-center min-w-[54px]">
+            <div class="text-[10px] text-orange-700 font-medium">주의 점검</div>
+            <div id="countCaution" class="text-xs sm:text-sm font-bold font-mono-num text-orange-700">0</div>
+          </div>
+          <div class="px-2.5 py-1.5 rounded-xl bg-rose-50/80 border border-rose-200 text-center min-w-[54px]">
+            <div class="text-[10px] text-rose-700 font-medium">필터 차단</div>
+            <div id="countFiltered" class="text-xs sm:text-sm font-bold font-mono-num text-rose-700">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 에러/안내 배너 (fetch 실패 시 표시) -->
+  <div id="errorBanner" class="hidden max-w-[1440px] w-full mx-auto px-4 sm:px-6 pt-4">
+    <div class="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 flex items-start gap-3">
+      <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+      </svg>
+      <div>
+        <div class="font-bold mb-1">분석 데이터(./data/market_signals.json)를 불러오지 못했습니다.</div>
+        <p id="errorBannerMsg" class="text-xs leading-relaxed text-amber-800"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 메인 레이아웃: 좌측 6-에이전트 사이드바 + 우측 3단 메인 영역 -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-[296px_minmax(0,1fr)] gap-5 items-start">
+    <!-- 좌측 사이드바: 6개 컬러 에이전트 모듈 카드 -->
+    <aside class="flex flex-col gap-3">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-gray-500">
+          6-Agent Pipeline
+        </h2>
+        <span id="stepStatusBadge" class="text-[11px] font-semibold font-mono-num px-2 py-0.5 rounded-full bg-gray-900 text-white">
+          STEP 1 / 6
+        </span>
+      </div>
+
+      <div id="agentSidebar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+        <!-- JS에서 6개 에이전트 카드 렌더링 -->
+      </div>
+
+      <div class="panel-card rounded-xl p-3.5 text-xs text-gray-600 leading-relaxed">
+        <div class="font-bold text-gray-800 mb-1 flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-gray-900"></span>
+          조건 안내 (초보자용 요약)
+        </div>
+        <p class="text-[11px] text-gray-500">
+          카드를 클릭하면 해당 분석 단계로 이동합니다. 상단 <strong>재생/일시정지</strong> 버튼으로 장 마감 분석 흐름을 순서대로 확인할 수 있습니다.
+        </p>
+      </div>
+    </aside>
+
+    <!-- 중앙 메인 영역 (시장 파도 카드 + 3단 구성) -->
+    <section class="flex flex-col gap-5 min-w-0">
+      <!-- 0단: 오늘의 시장 파도 & 서퍼 (풀폭 카드) -->
+      <div id="marketWaveCard" class="panel-card rounded-2xl p-4 sm:p-5 grid grid-cols-1 xl:grid-cols-[minmax(0,360px)_minmax(0,1fr)] gap-4 items-center">
+        <!-- 좌측: 레트로 8비트 도트 서퍼 & 파도 HTML5 캔버스 -->
+        <div id="waveSvgWrap" class="wave-pixel-stage relative rounded-xl border border-slate-800/90 overflow-hidden h-[150px] bg-[#0B1220] shadow-inner">
+          <canvas
+            id="wavePixelCanvas"
+            width="320"
+            height="120"
+            aria-label="레트로 8비트 시장 파도와 서퍼 픽셀아트"
+          ></canvas>
+
+          <!-- 하단 상태 알약 (밤바다 다크 톤) -->
+          <div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between gap-1.5 pointer-events-none">
+            <span id="waveHeightPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-950/80 text-slate-100 border border-slate-700/80 shadow-sm whitespace-nowrap">
+              -
+            </span>
+            <div class="flex items-center gap-1">
+              <span id="tidePill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-950/80 text-slate-100 border border-slate-700/80 shadow-sm whitespace-nowrap">
+                -
+              </span>
+              <span id="surferPosPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-950/80 text-slate-100 border border-slate-700/80 shadow-sm whitespace-nowrap">
+                -
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측: 단·중·장기 추세 배지 & 한 줄 파도 요약 -->
+        <div class="flex flex-col gap-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <h2 class="text-sm font-bold text-gray-900">오늘의 시장 파도 &amp; 서퍼</h2>
+              <span id="waveMarketBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold font-mono-num bg-gray-100 text-gray-700 border border-gray-200">
+                ALL
+              </span>
+              <span id="regimeBadge" class="px-2 py-0.5 rounded-md text-[10px] font-bold border bg-gray-100 text-gray-700 border-gray-200 whitespace-nowrap">
+                지수 확인 중
+              </span>
+              <span class="tooltip-wrap tooltip-align-left">
+                <button type="button" class="tooltip-trigger" aria-label="시장 파도 지표 설명">?</button>
+                <span class="tooltip-bubble">
+                  20일 평균 변동성으로 파도 높이를, 단·중·장기 이평선 정배열 비율로 조류(밀물/썰물)를, 평균 RSI로 서퍼 위치를 직관적으로 표현합니다.
+                </span>
+              </span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] font-mono-num text-gray-500">
+              <span>변동성 <strong id="waveAvgVol" class="text-gray-800">-</strong></span>
+              <span class="text-gray-300">|</span>
+              <span>평균 RSI <strong id="waveAvgRsi" class="text-gray-800">-</strong></span>
+            </div>
+          </div>
+
+          <!-- 단·중·장기 추세 배지 3개 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div id="trendShortCard" class="rounded-xl border border-gray-200 bg-gray-50/70 px-3 py-2 flex items-center justify-between gap-2">
+              <div class="leading-tight">
+                <div class="text-[10px] font-semibold text-gray-500">단기 (5/20일선)</div>
+                <div id="trendShortLabel" class="text-xs font-bold text-gray-900 mt-0.5">-</div>
+              </div>
+              <span id="trendShortCount" class="text-[10px] font-bold font-mono-num px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-700 whitespace-nowrap">-</span>
+            </div>
+
+            <div id="trendMidCard" class="rounded-xl border border-gray-200 bg-gray-50/70 px-3 py-2 flex items-center justify-between gap-2">
+              <div class="leading-tight">
+                <div class="text-[10px] font-semibold text-gray-500">중기 (20/60일선)</div>
+                <div id="trendMidLabel" class="text-xs font-bold text-gray-900 mt-0.5">-</div>
+              </div>
+              <span id="trendMidCount" class="text-[10px] font-bold font-mono-num px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-700 whitespace-nowrap">-</span>
+            </div>
+
+            <div id="trendLongCard" class="rounded-xl border border-gray-200 bg-gray-50/70 px-3 py-2 flex items-center justify-between gap-2">
+              <div class="leading-tight">
+                <div class="text-[10px] font-semibold text-gray-500">장기 (60/120일선)</div>
+                <div id="trendLongLabel" class="text-xs font-bold text-gray-900 mt-0.5">-</div>
+              </div>
+              <span id="trendLongCount" class="text-[10px] font-bold font-mono-num px-1.5 py-0.5 rounded bg-white border border-gray-200 text-gray-700 whitespace-nowrap">-</span>
+            </div>
+          </div>
+
+          <!-- 한 줄 파도 요약 문구 -->
+          <div class="rounded-xl bg-gray-50 border border-gray-200/80 px-3.5 py-2 flex items-center gap-2 text-xs text-gray-700">
+            <span id="waveSummaryDot" class="w-2 h-2 rounded-full bg-gray-400 shrink-0"></span>
+            <p id="waveSummaryText" class="leading-snug">시장 파도 상태를 계산하고 있습니다...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1단: 파이프라인 캔버스 + 익일 관심 후보 요약 카드 -->
+      <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-5">
+        <!-- 좌측: 파이프라인 캔버스 -->
+        <div class="panel-card pipeline-canvas-bg rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[270px]">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-sm font-bold text-gray-900 flex items-center gap-1.5">
+                마감 분석 시퀀스 캔버스
+                <span class="tooltip-wrap tooltip-align-left">
+                  <button type="button" class="tooltip-trigger" aria-label="캔버스 설명">?</button>
+                  <span class="tooltip-bubble">
+                    장 마감 일봉 데이터를 수집한 뒤 추세·거래량·과열 위험을 거쳐 익일 관심 후보와 가상 검증 로그로 전달되는 과정을 시각화합니다.
+                  </span>
+                </span>
+              </h2>
+              <p id="pipelineSubTitle" class="text-xs text-gray-500 mt-0.5">
+                6개 에이전트가 마감 차트를 단계별로 점검합니다.
+              </p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span id="replayStatePill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                리플레이 중
+              </span>
+            </div>
+          </div>
+
+          <!-- 2개 핵심 노드 + SVG 점선 패킷 흐름 -->
+          <div id="pipelineFlow" class="pipeline-flow my-2 grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-3">
+            <!-- Node A -->
+            <div id="nodeA" class="pipeline-node rounded-2xl p-4" style="--node-color: #2563EB;">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-100 whitespace-nowrap shrink-0">
+                  NODE A
+                </span>
+                <span id="nodeAStatus" class="text-[10px] font-semibold font-mono-num text-gray-400 whitespace-nowrap truncate">
+                  STANDBY
+                </span>
+              </div>
+              <div class="text-sm font-bold text-gray-900">A: 마감 차트 분석</div>
+              <p class="text-[11px] text-gray-500 mt-1">
+                60거래일 OHLCV · 5/20일선 · 거래량 · RSI(14) · 변동성
+              </p>
+              <div class="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between text-[11px]">
+                <span class="text-gray-500">추세 통과</span>
+                <span id="nodeATrendCount" class="font-bold font-mono-num text-blue-700">-</span>
+              </div>
+            </div>
+
+            <!-- 중앙 점선 패킷 연결선 (가로: PC/태블릿, 세로: 모바일) -->
+            <div class="flex items-center justify-center">
+              <!-- 가로 SVG -->
+              <svg class="hidden sm:block w-24 md:w-28 h-14 overflow-visible" viewBox="0 0 112 56" fill="none">
+                <path
+                  d="M6 20 H106"
+                  stroke="#CBD5E1"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  id="packetForwardPath"
+                  class="packet-line-forward"
+                  d="M6 20 H106"
+                  stroke="#2563EB"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <polygon points="103,14 111,20 103,26" fill="#2563EB" />
+                <text x="56" y="12" text-anchor="middle" font-size="9" font-weight="600" fill="#475569">
+                  조건 통과 시그널
+                </text>
+
+                <path
+                  d="M106 38 H6"
+                  stroke="#E2E8F0"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  id="packetBackwardPath"
+                  class="packet-line-backward"
+                  d="M106 38 H6"
+                  stroke="#0D9488"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <polygon points="9,33 1,38 9,43" fill="#0D9488" />
+                <text x="56" y="52" text-anchor="middle" font-size="9" font-weight="600" fill="#64748B">
+                  가상 검증 피드백
+                </text>
+              </svg>
+              <!-- 세로 SVG (모바일) -->
+              <svg class="block sm:hidden w-24 h-10" viewBox="0 0 96 40" fill="none">
+                <path class="packet-line-forward" d="M36 4 V34" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" />
+                <polygon points="31,30 36,38 41,30" fill="#2563EB" />
+                <path class="packet-line-backward" d="M60 36 V6" stroke="#0D9488" stroke-width="2" stroke-linecap="round" />
+                <polygon points="55,10 60,2 65,10" fill="#0D9488" />
+              </svg>
+            </div>
+
+            <!-- Node B -->
+            <div id="nodeB" class="pipeline-node rounded-2xl p-4" style="--node-color: #16A34A;">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100 whitespace-nowrap shrink-0">
+                  NODE B
+                </span>
+                <span id="nodeBStatus" class="text-[10px] font-semibold font-mono-num text-gray-400 whitespace-nowrap truncate">
+                  STANDBY
+                </span>
+              </div>
+              <div class="text-sm font-bold text-gray-900">B: 익일 관심 시그널</div>
+              <p class="text-[11px] text-gray-500 mt-1">
+                가상 비중 산정 · 관심 후보 확정 · 30일 곡선 갱신
+              </p>
+              <div class="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between text-[11px]">
+                <span class="text-gray-500">관심 후보</span>
+                <span id="nodeBCandidateCount" class="font-bold font-mono-num text-emerald-700">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 현재 단계 진행 설명 배너 -->
+          <div class="mt-4 rounded-xl bg-white border border-gray-200 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span id="activeStagePill" class="px-2 py-0.5 rounded-md text-[10px] font-bold text-white shrink-0">
+                SCANNER
+              </span>
+              <span id="activeStageDesc" class="text-xs text-gray-700 leading-snug sm:truncate">
+                장 마감 데이터를 불러오는 중입니다...
+              </span>
+            </div>
+            <div id="stepDots" class="flex items-center gap-1.5 shrink-0">
+              <!-- JS에서 6개 진행 dot 렌더링 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측: 다음날 장 시작 관심 후보 / 매도·주의 점검 탭 카드 -->
+        <div class="panel-card rounded-2xl p-4 sm:p-5 flex flex-col">
+          <div class="flex items-start justify-between gap-2 mb-2.5">
+            <div class="min-w-0">
+              <h2 class="text-sm font-bold text-gray-900 flex items-center gap-1.5">
+                다음날 장 시작 관심 후보
+                <span class="tooltip-wrap tooltip-align-right">
+                  <button type="button" class="tooltip-trigger" aria-label="관심 후보 및 주의 점검 기준 설명">?</button>
+                  <span class="tooltip-bubble">
+                    <strong>관심 후보</strong>는 5/20 정배열·거래량≥0.7x·RSI≤70·변동성≤4.5% 충족 종목입니다.<br/>
+                    <strong>매도·주의 점검</strong>은 단기 추세 이탈, RSI 과열(&gt;70), 거래량 실린 음봉 하락 종목으로 보유 시 리스크 점검 참고용입니다.
+                  </span>
+                </span>
+              </h2>
+              <p id="pickSubLabel" class="text-[11px] text-gray-500 mt-0.5">
+                조건 충족 후보(Candidate) · 가상 비중 기준
+              </p>
+            </div>
+            <span id="pickCashBadge" class="px-2 py-1 rounded-lg text-[11px] font-semibold font-mono-num bg-gray-100 text-gray-700 shrink-0 whitespace-nowrap">
+              현금 100%
+            </span>
+          </div>
+
+          <!-- 2개 탭: 관심 후보 / 매도·주의 점검 -->
+          <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-gray-100/90 border border-gray-200/80 mb-2.5" role="tablist" aria-label="관심 후보 및 주의 점검 탭">
+            <button
+              type="button"
+              role="tab"
+              data-pick-tab="CANDIDATE"
+              id="tabCandidateBtn"
+              aria-selected="true"
+              class="pick-tab-btn is-selected px-2 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap"
+            >
+              관심 후보 (0)
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-pick-tab="CAUTION"
+              id="tabCautionBtn"
+              aria-selected="false"
+              class="pick-tab-btn px-2 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap"
+            >
+              매도·주의 점검 (0)
+            </button>
+          </div>
+
+          <!-- 실시간 관심 후보 필터 토글 바 -->
+          <div class="flex flex-wrap items-center gap-1.5 mb-3" aria-label="관심 후보 실시간 필터">
+            <label class="filter-chip">
+              <input type="checkbox" id="filter-wick" checked />
+              <span>윗꼬리 필터 (상위 40%)</span>
+            </label>
+            <label class="filter-chip">
+              <input type="checkbox" id="filter-bounce" checked />
+              <span>저점 반등(Track B) 포함</span>
+            </label>
+            <label class="filter-chip">
+              <input type="checkbox" id="filter-regime" checked />
+              <span>지수 약세 시 비중 축소</span>
+            </label>
+          </div>
+
+          <div id="nextDayPickList" class="flex-1 flex flex-col gap-2.5 max-h-[245px] overflow-y-auto thin-scroll pr-1">
+            <!-- JS에서 후보 / 주의 점검 카드 렌더링 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 2단: 가상 검증 곡선 차트 (Chart.js) -->
+      <div class="panel-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-sm font-bold text-gray-900 flex items-center gap-1.5">
+              최근 30거래일 가상 검증 곡선 (Paper Test)
+              <span class="tooltip-wrap tooltip-align-left">
+                <button type="button" class="tooltip-trigger" aria-label="가상 검증 방식 설명">?</button>
+                <span class="tooltip-bubble">
+                  전일 마감 기준으로 조건을 충족한 후보 종목에 동일 비중(종목당 최대 25%, 나머지 현금)으로 가상 배분했을 때 다음 거래일 등락을 누적한 단순 시뮬레이션입니다. 수수료·환율·세금 미반영.
+                </span>
+              </span>
+            </h2>
+            <p class="text-[11px] text-gray-500 mt-0.5">
+              기준선 10,000,000원 대비 누적 자산 변화 (마우스를 올리면 날짜별 상세 확인)
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="px-2.5 py-1 rounded-lg bg-gray-50 border border-gray-200 text-[11px]">
+              <span class="text-gray-500">누적 수익률</span>
+              <span id="statTotalReturn" class="ml-1.5 font-bold font-mono-num text-gray-900">-</span>
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-gray-50 border border-gray-200 text-[11px]">
+              <span class="text-gray-500">최대 낙폭(MDD)</span>
+              <span id="statMdd" class="ml-1.5 font-bold font-mono-num text-gray-900">-</span>
+            </div>
+            <div class="px-2.5 py-1 rounded-lg bg-gray-50 border border-gray-200 text-[11px]">
+              <span class="text-gray-500">가상 승률</span>
+              <span id="statWinRate" class="ml-1.5 font-bold font-mono-num text-gray-900">-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative h-64 sm:h-72 w-full">
+          <canvas id="equityChart"></canvas>
+        </div>
+      </div>
+
+      <!-- 3단: 하단 판단 로그 (Ledger) -->
+      <div class="panel-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-sm font-bold text-gray-900">전 종목 마감 판단 로그 (Ledger)</h2>
+            <p class="text-[11px] text-gray-500 mt-0.5">
+              분석된 모든 국내·미국·코인 종목의 지표와 조건 충족/차단 사유를 쉬운 한글로 제공합니다.
+            </p>
+          </div>
+          <div class="inline-flex flex-wrap items-center gap-1.5" role="group" aria-label="판단 로그 상태 필터">
+            <button type="button" data-ledger="ALL" class="ledger-pill is-selected px-3 py-1 rounded-full text-xs font-semibold border border-gray-200 text-gray-600 bg-white">
+              전체
+            </button>
+            <button type="button" data-ledger="CANDIDATE" class="ledger-pill px-3 py-1 rounded-full text-xs font-semibold border border-gray-200 text-gray-600 bg-white">
+              관심 후보
+            </button>
+            <button type="button" data-ledger="CAUTION" class="ledger-pill px-3 py-1 rounded-full text-xs font-semibold border border-gray-200 text-gray-600 bg-white">
+              주의 점검
+            </button>
+            <button type="button" data-ledger="FILTERED" class="ledger-pill px-3 py-1 rounded-full text-xs font-semibold border border-gray-200 text-gray-600 bg-white">
+              필터 차단
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto thin-scroll w-full">
+          <table class="w-full min-w-[820px] text-left border-collapse">
+            <thead>
+              <tr class="border-b border-gray-200 text-[11px] font-semibold text-gray-500 bg-gray-50/70">
+                <th class="py-2.5 px-3 rounded-tl-lg w-[68px]">시장</th>
+                <th class="py-2.5 px-3 w-[170px]">종목 / 티커</th>
+                <th class="py-2.5 px-3 text-right w-[125px]">전일 종가</th>
+                <th class="py-2.5 px-3 text-center w-[142px]">
+                  <span class="inline-flex items-center gap-1">
+                    단·중·장 추세
+                    <span class="tooltip-wrap">
+                      <button type="button" class="tooltip-trigger" aria-label="단중장 추세 설명">?</button>
+                      <span class="tooltip-bubble">
+                        단(5/20일선), 중(20/60일선), 장(60/120일선) 각각의 상승(↑) / 하락(↓) 방향을 한눈에 보여줍니다.
+                      </span>
+                    </span>
+                  </span>
+                </th>
+                <th class="py-2.5 px-3 text-right w-[90px]">
+                  <span class="inline-flex items-center gap-1">
+                    거래량비
+                    <span class="tooltip-wrap">
+                      <button type="button" class="tooltip-trigger" aria-label="거래량 비율 설명">?</button>
+                      <span class="tooltip-bubble">
+                        최근 20거래일 평균 대비 당일 거래량 배수입니다. 0.7배 이상이어야 추세 조건을 통과합니다.
+                      </span>
+                    </span>
+                  </span>
+                </th>
+                <th class="py-2.5 px-3 text-right w-[82px]">
+                  <span class="inline-flex items-center gap-1">
+                    RSI(14)
+                    <span class="tooltip-wrap">
+                      <button type="button" class="tooltip-trigger" aria-label="RSI 설명">?</button>
+                      <span class="tooltip-bubble">
+                        최근 14일간 상승/하락 강도 지표(0~100)입니다. 70을 넘으면 단기 과열로 차단합니다.
+                      </span>
+                    </span>
+                  </span>
+                </th>
+                <th class="py-2.5 px-3 text-center w-[112px]">상태</th>
+                <th class="py-2.5 px-3 rounded-tr-lg">쉬운 한글 판정 사유</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody" class="divide-y divide-gray-100 text-xs">
+              <!-- JS에서 행 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 투자 유의 안내 1줄 -->
+  <footer class="mt-auto border-t border-gray-200/80 bg-white/75">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-gray-500">
+      <p id="disclaimerText">
+        ※ 본 대시보드는 과거 마감 차트 기반의 조건 충족 후보 조회 및 가상 검증(Paper Test) 시뮬레이션 전용이며, 특정 종목에 대한 매수 추천이나 수익을 보장하지 않습니다.
+      </p>
+      <span id="generatedAtText" class="font-mono-num text-[10px] text-gray-400 shrink-0"></span>
+    </div>
+  </footer>
+
+  <!-- Local Script -->
+  <script src="./app.js"></script>
+</body>
+</html>

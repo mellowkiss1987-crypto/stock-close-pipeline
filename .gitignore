@@ -1,0 +1,13 @@
+# 원본 대용량 AI 스프라이트 시트 제외 (경량화된 surfer_atlas.png / surfer_atlas.json은 유지)
+assets/Gemini_Generated_Image_*.png
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

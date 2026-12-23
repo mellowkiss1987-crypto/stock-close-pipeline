@@ -1,0 +1,51 @@
+{
+  "initial_capital_krw": 10000000,
+  "lookback_trading_days": 180,
+  "backtest_trading_days": 30,
+  "rules": {
+    "ma_short": 5,
+    "ma_long": 20,
+    "ma_mid": 60,
+    "ma_long_term": 120,
+    "volume_window": 20,
+    "min_volume_ratio": 0.7,
+    "caution_volume_ratio": 1.5,
+    "dead_cross_lookback_days": 5,
+    "rsi_period": 14,
+    "rsi_overbought": 70.0,
+    "volatility_window": 20,
+    "max_daily_volatility_pct": 4.5,
+    "max_single_weight_pct": 25.0,
+    "close_top_range_pct": 40.0,
+    "bounce_rsi_max": 35.0,
+    "bounce_ma20_disparity_pct": -5.0,
+    "bounce_max_volatility_pct": 5.5,
+    "crypto_max_daily_volatility_pct": 7.5,
+    "crypto_bounce_max_volatility_pct": 9.0,
+    "stop_loss_pct": -4.0,
+    "bounce_take_profit_pct": 5.0,
+    "regime_bear_weight_scale": 0.5,
+    "regime_benchmarks": {
+      "KR": "069500.KS",
+      "US": "SPY",
+      "CRYPTO": "BTC-USD"
+    }
+  },
+  "tickers": [
+    { "symbol": "SPY", "name": "SPDR S&P 500 ETF", "market": "US", "currency": "USD" },
+    { "symbol": "QQQ", "name": "Invesco QQQ Trust", "market": "US", "currency": "USD" },
+    { "symbol": "SOXX", "name": "iShares Semiconductor ETF", "market": "US", "currency": "USD" },
+    { "symbol": "AAPL", "name": "Apple", "market": "US", "currency": "USD" },
+    { "symbol": "MSFT", "name": "Microsoft", "market": "US", "currency": "USD" },
+    { "symbol": "069500.KS", "name": "KODEX 200", "market": "KR", "currency": "KRW" },
+    { "symbol": "005930.KS", "name": "삼성전자", "market": "KR", "currency": "KRW" },
+    { "symbol": "000660.KS", "name": "SK하이닉스", "market": "KR", "currency": "KRW" },
+    { "symbol": "035420.KS", "name": "NAVER", "market": "KR", "currency": "KRW" },
+    { "symbol": "005380.KS", "name": "현대차", "market": "KR", "currency": "KRW" },
+    { "symbol": "BTC-USD", "name": "Bitcoin", "market": "CRYPTO", "currency": "USD" },
+    { "symbol": "ETH-USD", "name": "Ethereum", "market": "CRYPTO", "currency": "USD" },
+    { "symbol": "SOL-USD", "name": "Solana", "market": "CRYPTO", "currency": "USD" },
+    { "symbol": "XRP-USD", "name": "XRP", "market": "CRYPTO", "currency": "USD" },
+    { "symbol": "DOGE-USD", "name": "Dogecoin", "market": "CRYPTO", "currency": "USD" }
+  ]
+}
