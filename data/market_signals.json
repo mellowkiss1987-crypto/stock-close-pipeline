@@ -1,11 +1,11 @@
 {
   "meta": {
-    "generated_at": "2026-12-23T17:36:39+00:00",
+    "generated_at": "2026-12-24T01:12:42+00:00",
     "as_of_date": "2026-12-23",
     "as_of_dates": {
       "ALL": "2026-12-23",
       "KR": "2026-12-23",
-      "US": "2026-12-21",
+      "US": "2026-12-22",
       "CRYPTO": "2026-12-22"
     },
     "initial_capital_krw": 10000000,
@@ -51,22 +51,22 @@
   "summary": {
     "ALL": {
       "total_count": 15,
-      "candidate_count": 4,
-      "trend_candidate_count": 4,
+      "candidate_count": 6,
+      "trend_candidate_count": 6,
       "bounce_candidate_count": 0,
-      "caution_count": 2,
-      "filtered_count": 9,
-      "trend_pass_count": 7,
-      "risk_blocked_count": 5,
+      "caution_count": 1,
+      "filtered_count": 8,
+      "trend_pass_count": 8,
+      "risk_blocked_count": 3,
       "invested_weight_pct": 100.0,
       "cash_weight_pct": 0.0,
       "as_of_date": "2026-12-23",
       "backtest_stats": {
         "start_capital": 10000000,
-        "end_equity": 9607072,
-        "total_return_pct": -3.93,
-        "max_drawdown_pct": -4.23,
-        "win_rate_pct": 10.0,
+        "end_equity": 9575898,
+        "total_return_pct": -4.24,
+        "max_drawdown_pct": -4.53,
+        "win_rate_pct": 0.0,
         "avg_active_count": 0.97,
         "trading_days": 30,
         "closed_trades": 6,
@@ -78,10 +78,10 @@
       "candidate_count": 0,
       "trend_candidate_count": 0,
       "bounce_candidate_count": 0,
-      "caution_count": 2,
-      "filtered_count": 3,
+      "caution_count": 1,
+      "filtered_count": 4,
       "trend_pass_count": 1,
-      "risk_blocked_count": 3,
+      "risk_blocked_count": 2,
       "invested_weight_pct": 0.0,
       "cash_weight_pct": 100.0,
       "as_of_date": "2026-12-23",
@@ -99,26 +99,26 @@
     },
     "US": {
       "total_count": 5,
-      "candidate_count": 0,
-      "trend_candidate_count": 0,
+      "candidate_count": 2,
+      "trend_candidate_count": 2,
       "bounce_candidate_count": 0,
       "caution_count": 0,
-      "filtered_count": 5,
-      "trend_pass_count": 2,
-      "risk_blocked_count": 2,
-      "invested_weight_pct": 0.0,
-      "cash_weight_pct": 100.0,
-      "as_of_date": "2026-12-21",
+      "filtered_count": 3,
+      "trend_pass_count": 3,
+      "risk_blocked_count": 1,
+      "invested_weight_pct": 50.0,
+      "cash_weight_pct": 50.0,
+      "as_of_date": "2026-12-22",
       "backtest_stats": {
         "start_capital": 10000000,
-        "end_equity": 9843937,
-        "total_return_pct": -1.56,
-        "max_drawdown_pct": -1.56,
-        "win_rate_pct": 16.7,
-        "avg_active_count": 0.47,
+        "end_equity": 9811995,
+        "total_return_pct": -1.88,
+        "max_drawdown_pct": -1.88,
+        "win_rate_pct": 0.0,
+        "avg_active_count": 0.5,
         "trading_days": 30,
         "closed_trades": 5,
-        "total_trades": 6
+        "total_trades": 7
       }
     },
     "CRYPTO": {
@@ -159,9 +159,9 @@
     "US": {
       "symbol": "SPY",
       "status": "BULL",
-      "close": 731.48,
-      "ma20": 720.17,
-      "as_of_date": "2026-12-21",
+      "close": 728.7,
+      "ma20": 720.49,
+      "as_of_date": "2026-12-22",
       "trend_weight_multiplier": 1.0,
       "label_ko": "US 지수 20일선 상회 · 정상 비중"
     },
@@ -186,10 +186,10 @@
   },
   "market_wave": {
     "ALL": {
-      "avg_volatility_pct": 3.84,
+      "avg_volatility_pct": 3.62,
       "wave_height": "STORM",
       "wave_height_ko": "높은 파도 주의",
-      "avg_rsi": 49.3,
+      "avg_rsi": 48.8,
       "surfer_position": "ENTRY",
       "surfer_position_ko": "파도 초입",
       "tide_direction": "DOWN",
@@ -218,18 +218,18 @@
       "summary_ko": "썰물(하락) 흐름이 강해 무리한 진입을 아끼는 구간입니다. 파도가 높아 서퍼가 파도 초입에서 기회를 살피고 있어요."
     },
     "KR": {
-      "avg_volatility_pct": 3.72,
+      "avg_volatility_pct": 3.42,
       "wave_height": "STORM",
       "wave_height_ko": "높은 파도 주의",
-      "avg_rsi": 49.9,
-      "surfer_position": "ENTRY",
-      "surfer_position_ko": "파도 초입",
+      "avg_rsi": 50.4,
+      "surfer_position": "RIDING",
+      "surfer_position_ko": "파도 타는 중",
       "tide_direction": "DOWN",
       "tide_direction_ko": "썰물",
-      "aligned_ratio_pct": 13.3,
+      "aligned_ratio_pct": 6.7,
       "trends": {
         "short": {
-          "up_count": 2,
+          "up_count": 1,
           "total_count": 5,
           "direction": "DOWN",
           "label_ko": "하락(썰물)"
@@ -247,24 +247,24 @@
           "label_ko": "하락"
         }
       },
-      "summary_ko": "썰물(하락) 흐름이 강해 무리한 진입을 아끼는 구간입니다. 파도가 높아 서퍼가 파도 초입에서 기회를 살피고 있어요."
+      "summary_ko": "썰물(하락) 흐름이 강해 무리한 진입을 아끼는 구간입니다. 파도가 높아 서퍼가 안정적으로 파도를 타는 구간입니다."
     },
     "US": {
-      "avg_volatility_pct": 2.67,
+      "avg_volatility_pct": 2.33,
       "wave_height": "SWELL",
       "wave_height_ko": "타기 좋은 너울",
-      "avg_rsi": 51.8,
-      "surfer_position": "RIDING",
-      "surfer_position_ko": "파도 타는 중",
-      "tide_direction": "DOWN",
-      "tide_direction_ko": "썰물",
-      "aligned_ratio_pct": 33.3,
+      "avg_rsi": 49.9,
+      "surfer_position": "ENTRY",
+      "surfer_position_ko": "파도 초입",
+      "tide_direction": "MIXED",
+      "tide_direction_ko": "엇갈린 조류",
+      "aligned_ratio_pct": 40.0,
       "trends": {
         "short": {
-          "up_count": 2,
+          "up_count": 3,
           "total_count": 5,
-          "direction": "DOWN",
-          "label_ko": "하락(썰물)"
+          "direction": "UP",
+          "label_ko": "상승(밀물)"
         },
         "mid": {
           "up_count": 1,
@@ -279,7 +279,7 @@
           "label_ko": "하락"
         }
       },
-      "summary_ko": "썰물(하락) 흐름이 강해 무리한 진입을 아끼는 구간입니다. 적당한 너울이 있어 서퍼가 안정적으로 파도를 타는 구간입니다."
+      "summary_ko": "단·중·장기 조류가 서로 엇갈려 방향을 탐색 중입니다. 적당한 너울이 있어 서퍼가 파도 초입에서 기회를 살피고 있어요."
     },
     "CRYPTO": {
       "avg_volatility_pct": 5.12,
@@ -486,14 +486,14 @@
       },
       {
         "date": "2026-12-22",
-        "equity": 9607072,
-        "return_pct": -3.93,
+        "equity": 9575898,
+        "return_pct": -4.24,
         "active_count": 4
       },
       {
         "date": "2026-12-23",
-        "equity": 9607072,
-        "return_pct": -3.93,
+        "equity": 9575898,
+        "return_pct": -4.24,
         "active_count": 4
       }
     ],
@@ -681,12 +681,6 @@
     ],
     "US": [
       {
-        "date": "2026-11-09",
-        "equity": 10000000,
-        "return_pct": 0.0,
-        "active_count": 1
-      },
-      {
         "date": "2026-11-10",
         "equity": 9972440,
         "return_pct": -0.28,
@@ -859,6 +853,12 @@
         "equity": 9843937,
         "return_pct": -1.56,
         "active_count": 1
+      },
+      {
+        "date": "2026-12-22",
+        "equity": 9811995,
+        "return_pct": -1.88,
+        "active_count": 2
       }
     ],
     "CRYPTO": [
@@ -1046,6 +1046,108 @@
   },
   "signals": [
     {
+      "symbol": "QQQ",
+      "name": "Invesco QQQ Trust",
+      "market": "US",
+      "currency": "USD",
+      "as_of_date": "2026-12-22",
+      "close": 669.19,
+      "daily_change_pct": -1.3,
+      "volume": 38047300,
+      "ma5": 666.28,
+      "ma20": 652.72,
+      "ma60": 687.41,
+      "ma120": 700.51,
+      "ma_aligned": true,
+      "trends": {
+        "short": "UP",
+        "mid": "DOWN",
+        "long": "DOWN"
+      },
+      "volume_ratio": 0.78,
+      "rsi": 53.0,
+      "volatility_20d_pct": 1.92,
+      "close_top_pct": 15.6,
+      "candle_close_pass": true,
+      "strategy_type": "TREND",
+      "regime_reduced": false,
+      "trend_pass": true,
+      "risk_pass": true,
+      "status": "CANDIDATE",
+      "filter_stage": "PASSED",
+      "reason_ko": "5일선>20일선 정배열 · 캔들 종가위치 상위 16% 통과 · 거래량 0.78배 · RSI 53.0",
+      "badges": [
+        "5/20 정배열",
+        "거래량 0.78x",
+        "종가 상위 16%"
+      ],
+      "caution_badges": [],
+      "weights": {
+        "ALL": 16.7,
+        "KR": 0.0,
+        "US": 25.0,
+        "CRYPTO": 0.0
+      },
+      "allocated_krw": {
+        "ALL": 1670000,
+        "KR": 0,
+        "US": 2500000,
+        "CRYPTO": 0
+      },
+      "trading_days_fetched": 250
+    },
+    {
+      "symbol": "SPY",
+      "name": "SPDR S&P 500 ETF",
+      "market": "US",
+      "currency": "USD",
+      "as_of_date": "2026-12-22",
+      "close": 728.7,
+      "daily_change_pct": -0.38,
+      "volume": 42676600,
+      "ma5": 720.57,
+      "ma20": 720.49,
+      "ma60": 745.43,
+      "ma120": 752.73,
+      "ma_aligned": true,
+      "trends": {
+        "short": "UP",
+        "mid": "DOWN",
+        "long": "DOWN"
+      },
+      "volume_ratio": 0.76,
+      "rsi": 51.8,
+      "volatility_20d_pct": 1.31,
+      "close_top_pct": 8.0,
+      "candle_close_pass": true,
+      "strategy_type": "TREND",
+      "regime_reduced": false,
+      "trend_pass": true,
+      "risk_pass": true,
+      "status": "CANDIDATE",
+      "filter_stage": "PASSED",
+      "reason_ko": "5일선>20일선 정배열 · 캔들 종가위치 상위 8% 통과 · 거래량 0.76배 · RSI 51.8",
+      "badges": [
+        "5/20 정배열",
+        "거래량 0.76x",
+        "종가 상위 8%"
+      ],
+      "caution_badges": [],
+      "weights": {
+        "ALL": 16.7,
+        "KR": 0.0,
+        "US": 25.0,
+        "CRYPTO": 0.0
+      },
+      "allocated_krw": {
+        "ALL": 1670000,
+        "KR": 0,
+        "US": 2500000,
+        "CRYPTO": 0
+      },
+      "trading_days_fetched": 250
+    },
+    {
       "symbol": "ETH-USD",
       "name": "Ethereum",
       "market": "CRYPTO",
@@ -1083,18 +1185,18 @@
       ],
       "caution_badges": [],
       "weights": {
-        "ALL": 25.0,
+        "ALL": 16.7,
         "KR": 0.0,
         "US": 0.0,
         "CRYPTO": 25.0
       },
       "allocated_krw": {
-        "ALL": 2500000,
+        "ALL": 1670000,
         "KR": 0,
         "US": 0,
         "CRYPTO": 2500000
       },
-      "trading_days_fetched": 365
+      "trading_days_fetched": 364
     },
     {
       "symbol": "SOL-USD",
@@ -1134,18 +1236,18 @@
       ],
       "caution_badges": [],
       "weights": {
-        "ALL": 25.0,
+        "ALL": 16.7,
         "KR": 0.0,
         "US": 0.0,
         "CRYPTO": 25.0
       },
       "allocated_krw": {
-        "ALL": 2500000,
+        "ALL": 1670000,
         "KR": 0,
         "US": 0,
         "CRYPTO": 2500000
       },
-      "trading_days_fetched": 365
+      "trading_days_fetched": 364
     },
     {
       "symbol": "DOGE-USD",
@@ -1185,18 +1287,18 @@
       ],
       "caution_badges": [],
       "weights": {
-        "ALL": 25.0,
+        "ALL": 16.7,
         "KR": 0.0,
         "US": 0.0,
         "CRYPTO": 25.0
       },
       "allocated_krw": {
-        "ALL": 2500000,
+        "ALL": 1670000,
         "KR": 0,
         "US": 0,
         "CRYPTO": 2500000
       },
-      "trading_days_fetched": 365
+      "trading_days_fetched": 364
     },
     {
       "symbol": "XRP-USD",
@@ -1236,96 +1338,47 @@
       ],
       "caution_badges": [],
       "weights": {
-        "ALL": 25.0,
+        "ALL": 16.7,
         "KR": 0.0,
         "US": 0.0,
         "CRYPTO": 25.0
       },
       "allocated_krw": {
-        "ALL": 2500000,
+        "ALL": 1670000,
         "KR": 0,
         "US": 0,
         "CRYPTO": 2500000
       },
-      "trading_days_fetched": 365
-    },
-    {
-      "symbol": "005930.KS",
-      "name": "삼성전자",
-      "market": "KR",
-      "currency": "KRW",
-      "as_of_date": "2026-12-22",
-      "close": 178900.0,
-      "daily_change_pct": -3.61,
-      "volume": 14124846,
-      "ma5": 179120.0,
-      "ma20": 182590.0,
-      "ma60": 209475.0,
-      "ma120": 235754.0,
-      "ma_aligned": false,
-      "trends": {
-        "short": "DOWN",
-        "mid": "DOWN",
-        "long": "DOWN"
-      },
-      "volume_ratio": 0.8,
-      "rsi": 44.1,
-      "volatility_20d_pct": 4.04,
-      "close_top_pct": 88.2,
-      "candle_close_pass": false,
-      "strategy_type": null,
-      "regime_reduced": false,
-      "trend_pass": false,
-      "risk_pass": true,
-      "status": "CAUTION",
-      "filter_stage": "CAUTION",
-      "reason_ko": "단기 추세 이탈 (5일선<20일선 · 종가가 5일선 하회 하락)",
-      "badges": [],
-      "caution_badges": [
-        "단기 추세 이탈"
-      ],
-      "weights": {
-        "ALL": 0.0,
-        "KR": 0.0,
-        "US": 0.0,
-        "CRYPTO": 0.0
-      },
-      "allocated_krw": {
-        "ALL": 0,
-        "KR": 0,
-        "US": 0,
-        "CRYPTO": 0
-      },
-      "trading_days_fetched": 244
+      "trading_days_fetched": 364
     },
     {
       "symbol": "000660.KS",
       "name": "SK하이닉스",
       "market": "KR",
       "currency": "KRW",
-      "as_of_date": "2026-12-22",
-      "close": 1182000.0,
-      "daily_change_pct": -5.21,
-      "volume": 1764513,
-      "ma5": 1210800.0,
-      "ma20": 1206850.0,
-      "ma60": 1321617.0,
-      "ma120": 1555492.0,
+      "as_of_date": "2026-12-23",
+      "close": 1177000.0,
+      "daily_change_pct": -0.42,
+      "volume": 1687026,
+      "ma5": 1211000.0,
+      "ma20": 1214200.0,
+      "ma60": 1311767.0,
+      "ma120": 1543217.0,
       "ma_aligned": false,
       "trends": {
-        "short": "UP",
+        "short": "DOWN",
         "mid": "DOWN",
         "long": "DOWN"
       },
-      "volume_ratio": 0.5,
-      "rsi": 46.4,
-      "volatility_20d_pct": 5.18,
-      "close_top_pct": 83.3,
+      "volume_ratio": 0.49,
+      "rsi": 46.1,
+      "volatility_20d_pct": 4.46,
+      "close_top_pct": 88.4,
       "candle_close_pass": false,
       "strategy_type": null,
       "regime_reduced": false,
       "trend_pass": false,
-      "risk_pass": false,
+      "risk_pass": true,
       "status": "CAUTION",
       "filter_stage": "CAUTION",
       "reason_ko": "단기 추세 하향 이탈 (최근 5일 내 5일선<20일선 꺾임)",
@@ -1352,24 +1405,24 @@
       "name": "현대차",
       "market": "KR",
       "currency": "KRW",
-      "as_of_date": "2026-12-22",
-      "close": 316000.0,
-      "daily_change_pct": 0.64,
-      "volume": 1536074,
-      "ma5": 286700.0,
-      "ma20": 275925.0,
-      "ma60": 290533.0,
-      "ma120": 349658.0,
+      "as_of_date": "2026-12-23",
+      "close": 316500.0,
+      "daily_change_pct": 0.16,
+      "volume": 1078047,
+      "ma5": 296800.0,
+      "ma20": 278275.0,
+      "ma60": 289900.0,
+      "ma120": 348171.0,
       "ma_aligned": true,
       "trends": {
         "short": "UP",
         "mid": "DOWN",
         "long": "DOWN"
       },
-      "volume_ratio": 2.46,
-      "rsi": 67.9,
-      "volatility_20d_pct": 4.13,
-      "close_top_pct": 62.2,
+      "volume_ratio": 1.64,
+      "rsi": 68.0,
+      "volatility_20d_pct": 4.08,
+      "close_top_pct": 52.5,
       "candle_close_pass": false,
       "strategy_type": null,
       "regime_reduced": false,
@@ -1377,7 +1430,7 @@
       "risk_pass": true,
       "status": "FILTERED",
       "filter_stage": "RISK",
-      "reason_ko": "윗꼬리·종가 위치 필터 미달 (당일 변동폭 상위 62% 마감 > 40%)",
+      "reason_ko": "윗꼬리·종가 위치 필터 미달 (당일 변동폭 상위 52% 마감 > 40%)",
       "badges": [],
       "caution_badges": [
         "단기 추세 이탈",
@@ -1442,31 +1495,31 @@
         "US": 0,
         "CRYPTO": 0
       },
-      "trading_days_fetched": 245
+      "trading_days_fetched": 244
     },
     {
-      "symbol": "035420.KS",
-      "name": "NAVER",
+      "symbol": "005930.KS",
+      "name": "삼성전자",
       "market": "KR",
       "currency": "KRW",
-      "as_of_date": "2026-12-22",
-      "close": 155800.0,
-      "daily_change_pct": -0.51,
-      "volume": 444753,
-      "ma5": 152040.0,
-      "ma20": 159825.0,
-      "ma60": 172563.0,
-      "ma120": 189868.0,
+      "as_of_date": "2026-12-23",
+      "close": 180800.0,
+      "daily_change_pct": 1.06,
+      "volume": 16117509,
+      "ma5": 180480.0,
+      "ma20": 183095.0,
+      "ma60": 207988.0,
+      "ma120": 234478.0,
       "ma_aligned": false,
       "trends": {
         "short": "DOWN",
         "mid": "DOWN",
         "long": "DOWN"
       },
-      "volume_ratio": 0.63,
-      "rsi": 42.7,
-      "volatility_20d_pct": 2.24,
-      "close_top_pct": 71.0,
+      "volume_ratio": 0.92,
+      "rsi": 45.5,
+      "volatility_20d_pct": 3.34,
+      "close_top_pct": 74.2,
       "candle_close_pass": false,
       "strategy_type": null,
       "regime_reduced": false,
@@ -1474,7 +1527,7 @@
       "risk_pass": true,
       "status": "FILTERED",
       "filter_stage": "TREND",
-      "reason_ko": "이동평균선 역배열 (5일선 ≤ 20일선) · 거래량 부족 (20일 평균 대비 0.63배 < 0.7배)",
+      "reason_ko": "이동평균선 역배열 (5일선 ≤ 20일선)",
       "badges": [],
       "caution_badges": [],
       "weights": {
@@ -1492,28 +1545,28 @@
       "trading_days_fetched": 244
     },
     {
-      "symbol": "MSFT",
-      "name": "Microsoft",
-      "market": "US",
-      "currency": "USD",
-      "as_of_date": "2026-12-21",
-      "close": 458.76,
-      "daily_change_pct": 1.46,
-      "volume": 28511900,
-      "ma5": 438.94,
-      "ma20": 461.27,
-      "ma60": 503.64,
-      "ma120": 482.51,
+      "symbol": "035420.KS",
+      "name": "NAVER",
+      "market": "KR",
+      "currency": "KRW",
+      "as_of_date": "2026-12-23",
+      "close": 156800.0,
+      "daily_change_pct": 0.64,
+      "volume": 480083,
+      "ma5": 153860.0,
+      "ma20": 159715.0,
+      "ma60": 171882.0,
+      "ma120": 189517.0,
       "ma_aligned": false,
       "trends": {
         "short": "DOWN",
         "mid": "DOWN",
-        "long": "UP"
+        "long": "DOWN"
       },
-      "volume_ratio": 0.98,
-      "rsi": 46.0,
-      "volatility_20d_pct": 2.43,
-      "close_top_pct": 94.1,
+      "volume_ratio": 0.69,
+      "rsi": 44.0,
+      "volatility_20d_pct": 2.21,
+      "close_top_pct": 54.3,
       "candle_close_pass": false,
       "strategy_type": null,
       "regime_reduced": false,
@@ -1521,7 +1574,7 @@
       "risk_pass": true,
       "status": "FILTERED",
       "filter_stage": "TREND",
-      "reason_ko": "이동평균선 역배열 (5일선 ≤ 20일선)",
+      "reason_ko": "이동평균선 역배열 (5일선 ≤ 20일선) · 거래량 부족 (20일 평균 대비 0.69배 < 0.7배)",
       "badges": [],
       "caution_badges": [],
       "weights": {
@@ -1536,133 +1589,39 @@
         "US": 0,
         "CRYPTO": 0
       },
-      "trading_days_fetched": 250
+      "trading_days_fetched": 244
     },
     {
       "symbol": "SOXX",
       "name": "iShares Semiconductor ETF",
       "market": "US",
       "currency": "USD",
-      "as_of_date": "2026-12-21",
-      "close": 147.52,
-      "daily_change_pct": -0.82,
-      "volume": 40730100,
-      "ma5": 142.06,
-      "ma20": 137.01,
-      "ma60": 155.84,
-      "ma120": 166.71,
+      "as_of_date": "2026-12-22",
+      "close": 140.61,
+      "daily_change_pct": -4.68,
+      "volume": 50091100,
+      "ma5": 144.5,
+      "ma20": 137.03,
+      "ma60": 155.07,
+      "ma120": 166.3,
       "ma_aligned": true,
       "trends": {
         "short": "UP",
         "mid": "DOWN",
         "long": "DOWN"
       },
-      "volume_ratio": 0.97,
-      "rsi": 54.5,
-      "volatility_20d_pct": 5.43,
-      "close_top_pct": 20.8,
-      "candle_close_pass": true,
+      "volume_ratio": 1.23,
+      "rsi": 49.5,
+      "volatility_20d_pct": 4.69,
+      "close_top_pct": 41.6,
+      "candle_close_pass": false,
       "strategy_type": null,
       "regime_reduced": false,
       "trend_pass": true,
       "risk_pass": false,
       "status": "FILTERED",
       "filter_stage": "RISK",
-      "reason_ko": "변동성 과다 차단 (20일 일간변동성 5.43% > 4.5%)",
-      "badges": [],
-      "caution_badges": [],
-      "weights": {
-        "ALL": 0.0,
-        "KR": 0.0,
-        "US": 0.0,
-        "CRYPTO": 0.0
-      },
-      "allocated_krw": {
-        "ALL": 0,
-        "KR": 0,
-        "US": 0,
-        "CRYPTO": 0
-      },
-      "trading_days_fetched": 250
-    },
-    {
-      "symbol": "SPY",
-      "name": "SPDR S&P 500 ETF",
-      "market": "US",
-      "currency": "USD",
-      "as_of_date": "2026-12-21",
-      "close": 731.48,
-      "daily_change_pct": 0.56,
-      "volume": 49968900,
-      "ma5": 712.55,
-      "ma20": 720.17,
-      "ma60": 746.04,
-      "ma120": 752.86,
-      "ma_aligned": false,
-      "trends": {
-        "short": "DOWN",
-        "mid": "DOWN",
-        "long": "DOWN"
-      },
-      "volume_ratio": 0.86,
-      "rsi": 53.1,
-      "volatility_20d_pct": 1.67,
-      "close_top_pct": 38.6,
-      "candle_close_pass": true,
-      "strategy_type": null,
-      "regime_reduced": false,
-      "trend_pass": false,
-      "risk_pass": true,
-      "status": "FILTERED",
-      "filter_stage": "TREND",
-      "reason_ko": "이동평균선 역배열 (5일선 ≤ 20일선)",
-      "badges": [],
-      "caution_badges": [],
-      "weights": {
-        "ALL": 0.0,
-        "KR": 0.0,
-        "US": 0.0,
-        "CRYPTO": 0.0
-      },
-      "allocated_krw": {
-        "ALL": 0,
-        "KR": 0,
-        "US": 0,
-        "CRYPTO": 0
-      },
-      "trading_days_fetched": 250
-    },
-    {
-      "symbol": "QQQ",
-      "name": "Invesco QQQ Trust",
-      "market": "US",
-      "currency": "USD",
-      "as_of_date": "2026-12-21",
-      "close": 677.99,
-      "daily_change_pct": 0.01,
-      "volume": 43646000,
-      "ma5": 657.75,
-      "ma20": 651.82,
-      "ma60": 688.53,
-      "ma120": 700.87,
-      "ma_aligned": true,
-      "trends": {
-        "short": "UP",
-        "mid": "DOWN",
-        "long": "DOWN"
-      },
-      "volume_ratio": 0.85,
-      "rsi": 56.2,
-      "volatility_20d_pct": 2.42,
-      "close_top_pct": 41.6,
-      "candle_close_pass": false,
-      "strategy_type": null,
-      "regime_reduced": false,
-      "trend_pass": true,
-      "risk_pass": true,
-      "status": "FILTERED",
-      "filter_stage": "RISK",
-      "reason_ko": "윗꼬리·종가 위치 필터 미달 (당일 변동폭 상위 42% 마감 > 40%)",
+      "reason_ko": "변동성 과다 차단 (20일 일간변동성 4.69% > 4.5%)",
       "badges": [],
       "caution_badges": [],
       "weights": {
@@ -1684,25 +1643,25 @@
       "name": "Apple",
       "market": "US",
       "currency": "USD",
-      "as_of_date": "2026-12-21",
-      "close": 342.01,
-      "daily_change_pct": 1.26,
-      "volume": 39083800,
-      "ma5": 332.55,
-      "ma20": 344.87,
-      "ma60": 343.75,
-      "ma120": 332.39,
+      "as_of_date": "2026-12-22",
+      "close": 341.54,
+      "daily_change_pct": -0.14,
+      "volume": 32541400,
+      "ma5": 335.32,
+      "ma20": 344.49,
+      "ma60": 343.8,
+      "ma120": 332.66,
       "ma_aligned": false,
       "trends": {
         "short": "DOWN",
         "mid": "UP",
         "long": "UP"
       },
-      "volume_ratio": 0.82,
-      "rsi": 49.4,
-      "volatility_20d_pct": 1.42,
-      "close_top_pct": 8.8,
-      "candle_close_pass": true,
+      "volume_ratio": 0.71,
+      "rsi": 49.0,
+      "volatility_20d_pct": 1.35,
+      "close_top_pct": 83.3,
+      "candle_close_pass": false,
       "strategy_type": null,
       "regime_reduced": false,
       "trend_pass": false,
@@ -1710,6 +1669,53 @@
       "status": "FILTERED",
       "filter_stage": "TREND",
       "reason_ko": "이동평균선 역배열 (5일선 ≤ 20일선)",
+      "badges": [],
+      "caution_badges": [],
+      "weights": {
+        "ALL": 0.0,
+        "KR": 0.0,
+        "US": 0.0,
+        "CRYPTO": 0.0
+      },
+      "allocated_krw": {
+        "ALL": 0,
+        "KR": 0,
+        "US": 0,
+        "CRYPTO": 0
+      },
+      "trading_days_fetched": 250
+    },
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft",
+      "market": "US",
+      "currency": "USD",
+      "as_of_date": "2026-12-22",
+      "close": 458.91,
+      "daily_change_pct": 0.03,
+      "volume": 18197500,
+      "ma5": 446.26,
+      "ma20": 459.59,
+      "ma60": 502.81,
+      "ma120": 483.08,
+      "ma_aligned": false,
+      "trends": {
+        "short": "DOWN",
+        "mid": "DOWN",
+        "long": "UP"
+      },
+      "volume_ratio": 0.64,
+      "rsi": 46.1,
+      "volatility_20d_pct": 2.39,
+      "close_top_pct": 51.2,
+      "candle_close_pass": false,
+      "strategy_type": null,
+      "regime_reduced": false,
+      "trend_pass": false,
+      "risk_pass": true,
+      "status": "FILTERED",
+      "filter_stage": "TREND",
+      "reason_ko": "이동평균선 역배열 (5일선 ≤ 20일선) · 거래량 부족 (20일 평균 대비 0.64배 < 0.7배)",
       "badges": [],
       "caution_badges": [],
       "weights": {
@@ -1771,7 +1777,7 @@
         "US": 0,
         "CRYPTO": 0
       },
-      "trading_days_fetched": 365
+      "trading_days_fetched": 364
     }
   ]
 }
