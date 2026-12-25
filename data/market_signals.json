@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-24T08:14:43+00:00",
+    "generated_at": "2026-12-25T01:14:27+00:00",
     "as_of_date": "2026-12-24",
     "as_of_dates": {
       "ALL": "2026-12-24",
@@ -1094,7 +1094,7 @@
         "US": 0,
         "CRYPTO": 2500000
       },
-      "trading_days_fetched": 365
+      "trading_days_fetched": 364
     },
     {
       "symbol": "XRP-USD",
@@ -1145,7 +1145,7 @@
         "US": 0,
         "CRYPTO": 2500000
       },
-      "trading_days_fetched": 365
+      "trading_days_fetched": 364
     },
     {
       "symbol": "005380.KS",
@@ -1155,7 +1155,7 @@
       "as_of_date": "2026-12-24",
       "close": 326500.0,
       "daily_change_pct": 3.16,
-      "volume": 1305247,
+      "volume": 1284936,
       "ma5": 309100.0,
       "ma20": 281650.0,
       "ma60": 289508.0,
@@ -1166,7 +1166,7 @@
         "mid": "DOWN",
         "long": "DOWN"
       },
-      "volume_ratio": 1.85,
+      "volume_ratio": 1.82,
       "rsi": 71.1,
       "volatility_20d_pct": 3.95,
       "close_top_pct": 51.1,
@@ -1204,7 +1204,7 @@
       "as_of_date": "2026-12-24",
       "close": 1178000.0,
       "daily_change_pct": 0.08,
-      "volume": 1895670,
+      "volume": 1819439,
       "ma5": 1201800.0,
       "ma20": 1220450.0,
       "ma60": 1301983.0,
@@ -1215,7 +1215,7 @@
         "mid": "DOWN",
         "long": "DOWN"
       },
-      "volume_ratio": 0.57,
+      "volume_ratio": 0.54,
       "rsi": 46.2,
       "volatility_20d_pct": 4.44,
       "close_top_pct": 81.1,
@@ -1253,7 +1253,7 @@
       "as_of_date": "2026-12-24",
       "close": 81495.0,
       "daily_change_pct": 0.88,
-      "volume": 16505909,
+      "volume": 19261003,
       "ma5": 80985.0,
       "ma20": 81253.0,
       "ma60": 86454.0,
@@ -1264,7 +1264,7 @@
         "mid": "DOWN",
         "long": "DOWN"
       },
-      "volume_ratio": 0.85,
+      "volume_ratio": 0.98,
       "rsi": 49.8,
       "volatility_20d_pct": 3.03,
       "close_top_pct": 69.7,
@@ -1300,7 +1300,7 @@
       "as_of_date": "2026-12-24",
       "close": 158500.0,
       "daily_change_pct": 1.08,
-      "volume": 549483,
+      "volume": 563532,
       "ma5": 155720.0,
       "ma20": 159630.0,
       "ma60": 171277.0,
@@ -1311,7 +1311,7 @@
         "mid": "DOWN",
         "long": "DOWN"
       },
-      "volume_ratio": 0.79,
+      "volume_ratio": 0.81,
       "rsi": 46.3,
       "volatility_20d_pct": 2.21,
       "close_top_pct": 73.0,
@@ -1347,7 +1347,7 @@
       "as_of_date": "2026-12-24",
       "close": 183700.0,
       "daily_change_pct": 1.6,
-      "volume": 12663015,
+      "volume": 12222643,
       "ma5": 181420.0,
       "ma20": 183715.0,
       "ma60": 206508.0,
@@ -1358,7 +1358,7 @@
         "mid": "DOWN",
         "long": "DOWN"
       },
-      "volume_ratio": 0.73,
+      "volume_ratio": 0.7,
       "rsi": 47.7,
       "volatility_20d_pct": 3.35,
       "close_top_pct": 38.2,
@@ -1394,7 +1394,7 @@
       "as_of_date": "2026-12-23",
       "close": 677.26,
       "daily_change_pct": 1.21,
-      "volume": 30358800,
+      "volume": 30678500,
       "ma5": 673.95,
       "ma20": 654.68,
       "ma60": 686.39,
@@ -1405,7 +1405,7 @@
         "mid": "DOWN",
         "long": "DOWN"
       },
-      "volume_ratio": 0.64,
+      "volume_ratio": 0.65,
       "rsi": 55.5,
       "volatility_20d_pct": 1.86,
       "close_top_pct": 4.2,
@@ -1416,7 +1416,7 @@
       "risk_pass": true,
       "status": "FILTERED",
       "filter_stage": "TREND",
-      "reason_ko": "거래량 부족 (20일 평균 대비 0.64배 < 0.7배)",
+      "reason_ko": "거래량 부족 (20일 평균 대비 0.65배 < 0.7배)",
       "badges": [],
       "caution_badges": [],
       "weights": {
@@ -1431,7 +1431,7 @@
         "US": 0,
         "CRYPTO": 0
       },
-      "trading_days_fetched": 251
+      "trading_days_fetched": 250
     },
     {
       "symbol": "SPY",
@@ -1441,7 +1441,7 @@
       "as_of_date": "2026-12-23",
       "close": 734.44,
       "daily_change_pct": 0.79,
-      "volume": 34046700,
+      "volume": 34150600,
       "ma5": 728.23,
       "ma20": 721.27,
       "ma60": 744.93,
@@ -1452,7 +1452,7 @@
         "mid": "DOWN",
         "long": "DOWN"
       },
-      "volume_ratio": 0.62,
+      "volume_ratio": 0.63,
       "rsi": 54.3,
       "volatility_20d_pct": 1.32,
       "close_top_pct": 4.8,
@@ -1463,7 +1463,7 @@
       "risk_pass": true,
       "status": "FILTERED",
       "filter_stage": "TREND",
-      "reason_ko": "거래량 부족 (20일 평균 대비 0.62배 < 0.7배)",
+      "reason_ko": "거래량 부족 (20일 평균 대비 0.63배 < 0.7배)",
       "badges": [],
       "caution_badges": [],
       "weights": {
@@ -1478,7 +1478,7 @@
         "US": 0,
         "CRYPTO": 0
       },
-      "trading_days_fetched": 251
+      "trading_days_fetched": 250
     },
     {
       "symbol": "AAPL",
@@ -1488,7 +1488,7 @@
       "as_of_date": "2026-12-23",
       "close": 342.43,
       "daily_change_pct": 0.26,
-      "volume": 24380300,
+      "volume": 24436300,
       "ma5": 338.49,
       "ma20": 343.91,
       "ma60": 344.02,
@@ -1525,7 +1525,7 @@
         "US": 0,
         "CRYPTO": 0
       },
-      "trading_days_fetched": 251
+      "trading_days_fetched": 250
     },
     {
       "symbol": "SOXX",
@@ -1535,7 +1535,7 @@
       "as_of_date": "2026-12-23",
       "close": 143.13,
       "daily_change_pct": 1.79,
-      "volume": 19030400,
+      "volume": 20151000,
       "ma5": 145.76,
       "ma20": 137.76,
       "ma60": 154.3,
@@ -1546,7 +1546,7 @@
         "mid": "DOWN",
         "long": "DOWN"
       },
-      "volume_ratio": 0.49,
+      "volume_ratio": 0.52,
       "rsi": 51.3,
       "volatility_20d_pct": 4.26,
       "close_top_pct": 9.2,
@@ -1557,7 +1557,7 @@
       "risk_pass": true,
       "status": "FILTERED",
       "filter_stage": "TREND",
-      "reason_ko": "거래량 부족 (20일 평균 대비 0.49배 < 0.7배)",
+      "reason_ko": "거래량 부족 (20일 평균 대비 0.52배 < 0.7배)",
       "badges": [],
       "caution_badges": [],
       "weights": {
@@ -1572,7 +1572,7 @@
         "US": 0,
         "CRYPTO": 0
       },
-      "trading_days_fetched": 251
+      "trading_days_fetched": 250
     },
     {
       "symbol": "MSFT",
@@ -1582,7 +1582,7 @@
       "as_of_date": "2026-12-23",
       "close": 460.21,
       "daily_change_pct": 0.28,
-      "volume": 12445700,
+      "volume": 12493000,
       "ma5": 453.85,
       "ma20": 457.8,
       "ma60": 501.99,
@@ -1619,7 +1619,7 @@
         "US": 0,
         "CRYPTO": 0
       },
-      "trading_days_fetched": 251
+      "trading_days_fetched": 250
     },
     {
       "symbol": "SOL-USD",
@@ -1666,7 +1666,7 @@
         "US": 0,
         "CRYPTO": 0
       },
-      "trading_days_fetched": 365
+      "trading_days_fetched": 364
     },
     {
       "symbol": "DOGE-USD",
@@ -1713,7 +1713,7 @@
         "US": 0,
         "CRYPTO": 0
       },
-      "trading_days_fetched": 365
+      "trading_days_fetched": 364
     },
     {
       "symbol": "BTC-USD",
@@ -1760,7 +1760,7 @@
         "US": 0,
         "CRYPTO": 0
       },
-      "trading_days_fetched": 365
+      "trading_days_fetched": 364
     }
   ]
 }
